@@ -336,7 +336,7 @@
         if (!mapRef.current) return;
         if (!mapInstance.current) {
           mapInstance.current = L.map(mapRef.current).setView(CENTRO_VALLE, 12);
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap' }).addTo(mapInstance.current);
+          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors' }).addTo(mapInstance.current);
           markersLayer.current = L.layerGroup().addTo(mapInstance.current);
         }
         markersLayer.current.clearLayers();
@@ -421,7 +421,7 @@
       useEffect(() => {
         if (!mapRef.current) return;
         const map = L.map(mapRef.current).setView([selected.lat, selected.lng], 14);
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png').addTo(map);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
         const marker = L.marker([selected.lat, selected.lng], { draggable: true }).addTo(map);
         marker.on('dragend', (e) => { const pos = e.target.getLatLng(); setSelected(pos); onSelect(pos.lat, pos.lng); });
         map.on('click', (e) => { const { lat, lng } = e.latlng; setSelected({ lat, lng }); marker.setLatLng([lat, lng]); onSelect(lat, lng); });
